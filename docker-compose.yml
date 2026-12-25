@@ -137,9 +137,33 @@ services:
     profiles:
       - api
 
+  # ── Open WebUI — browser chat for the Ollama models ─────────────────────
+  # Talks to Ollama directly, not to the Larry agent. Reachable from this PC
+  # only: the first account created becomes the admin. Set WEBUI_SECRET_KEY in
+  # the .env beside this file to stay logged in when the container is recreated.
+  #   docker compose --profile webui up -d open-webui
+  #   http://localhost:3000   (disclaimer filter: see README.md)
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:v0.14.3
+    container_name: locallarry-open-webui
+    depends_on:
+      ollama:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3000:8080"
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - WEBUI_SECRET_KEY=${WEBUI_SECRET_KEY:-}
+    volumes:
+      - open_webui_data:/app/backend/data
+    restart: unless-stopped
+    profiles:
+      - webui
+
 volumes:
   ollama_data:
   agent_memory:
   agent_logs:
   agent_sandbox:
   agent_exports:
+  open_webui_data:
