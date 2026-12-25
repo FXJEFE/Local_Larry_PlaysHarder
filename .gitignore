@@ -16,3 +16,7 @@ _site/
 # counterproductive to check this file into the repository.
 # Details at https://github.com/github/pages-gem/issues/768
 Gemfile.lock
+
+# Local secrets and Python caches
+.env
+__pycache__/

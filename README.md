@@ -68,6 +68,22 @@ python manage_larry.py setup
 python manage_larry.py status
 ```
 
+## Open WebUI (optional)
+
+Browser chat for your Ollama models. It talks to Ollama directly, not to the Larry agent, its tools or its memory.
+
+1. Put `WEBUI_SECRET_KEY=` plus the output of `openssl rand -hex 32` in the `.env` beside `docker-compose.yml`.
+2. Run `docker compose --profile webui up -d open-webui`.
+3. Open http://localhost:3000 and create the first account. It becomes the admin.
+
+To add a disclaimer to the end of every reply:
+
+1. In **Settings > Functions**, create a function, paste in `openwebui/disclaimer_filter.py`, save it and switch it on.
+2. For every model, open its **⋯** menu and turn on **Global**. For one model, select it under **Filters** in **Workspace > Models**.
+3. Change the text under the function's **Valves**.
+
+Direct API callers get the original reply without the disclaimer. The saved disclaimer is part of the chat history the model sees on later turns.
+
 ## Important Notes
 
 - Never commit your real `.env` or `user_config.json` with secrets.
